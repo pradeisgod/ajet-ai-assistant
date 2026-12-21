@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082b59">
+<title>AJet AI Assistant | Demo</title>
+<style>
+:root{--navy:#082b59;--blue:#0876df;--ink:#14233c;--muted:#6b7890;--line:#e0e8f2;--bg:#f4f7fb;--white:#fff;--green:#16784b;--greenbg:#e9f7ef;--amber:#9b650d;--amberbg:#fff5df;--red:#b43b49;--shadow:0 8px 28px rgba(15,43,82,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#082b59,#061f43);color:#fff;padding:23px 16px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 28px}.brandmark{font-size:32px;font-weight:900;color:#58adff}.brandname{font-size:23px;font-weight:800;letter-spacing:-.8px}.brand small{display:block;color:#adc8e9;font-size:10px;letter-spacing:1.8px}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#d8e7fa;text-align:left;padding:12px 13px;border-radius:10px;cursor:pointer}.nav button.active,.nav button:hover{background:#174c88;color:#fff}.nav .ico{display:inline-block;width:28px;color:#8ec6ff}
+.sidefoot{margin-top:auto;border:1px solid #42658d;border-radius:12px;padding:13px;color:#d2e1f4;font-size:12px}.sidefoot b{display:block;color:#fff;margin-bottom:4px}
+.main{min-width:0;padding:28px clamp(16px,3vw,42px) 38px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}.title{font-size:29px;letter-spacing:-.8px;margin:4px 0}.subtitle{color:var(--muted)}.pill{white-space:nowrap;background:#fff0e9;color:#a64a20;border:1px solid #f4d4c5;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.searchcard{padding:18px;margin-bottom:17px}.label{display:block;font-weight:750;margin-bottom:9px}.searchrow{display:flex;gap:9px}.searchrow input{flex:1;min-width:0;border:1px solid #cbd9eb;border-radius:10px;padding:12px 14px;outline:none}.searchrow input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0876df18}.btn{min-height:45px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:active{transform:translateY(1px)}.samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.sample{min-height:35px;background:#f4f8fd;color:#31577f;font-size:12px;padding:6px 10px}.error{font-size:12px;color:var(--red);min-height:18px;margin-top:7px}
+.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px}.section{overflow:hidden}.sectionhead{padding:15px 18px;background:#f1f6fd;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.sectionhead h2{font-size:15px;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:3px 0 0}.badge{font-size:10px;font-weight:800;border-radius:99px;padding:5px 9px;background:#e4efff;color:#1d5fa6;white-space:nowrap}.sectionbody{padding:17px}.flightline{font-size:12px;color:var(--muted);margin-bottom:10px}.cause{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf1f7}.code{font-weight:850;color:#145a9d;background:#edf5ff;border-radius:8px;padding:7px;text-align:center;font-size:12px}.cause strong{display:block;font-size:13px}.cause small{font-size:11px;color:var(--muted)}.duration{font-weight:750;white-space:nowrap;font-size:12px}.total{display:flex;justify-content:space-between;gap:10px;background:#f1f6fd;border-radius:10px;padding:12px 13px;margin-top:14px;font-weight:750;font-size:13px}.total span:last-child{font-size:15px}
+.outcome{border-radius:12px;padding:15px;background:var(--greenbg);color:var(--green)}.outcome.yes{background:#e9f2ff;color:#1559a6}.outcome.review{background:var(--amberbg);color:var(--amber)}.outcome h3{margin:0 0 7px;font-size:17px}.outcome p{margin:0;color:#34445b;font-size:12px}.hint{font-size:11px;color:var(--muted);margin:12px 0}.answer{background:#f8fafc;border:1px dashed #cbd7e6;padding:12px;border-radius:10px;font-size:12px;margin-top:10px;color:#34445b}.hidden{display:none!important}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}.meta span{display:block;color:var(--muted);font-size:10px}.meta b{font-size:11px}.bottom{margin-top:16px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:var(--muted)}.disclaimer{font-size:10px;color:var(--muted);margin-top:14px;line-height:1.6}
+.page{display:none}.page.active{display:block}.history{padding:18px;margin-top:8px}.history h2{font-size:18px;margin:0 0 5px}.history p{font-size:12px}.empty{color:var(--muted);padding:15px 0;font-size:12px}.tablewrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}.table th{font-size:10px;color:var(--muted);text-transform:uppercase}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}.stat{padding:16px}.stat span{font-size:11px;color:var(--muted)}.stat b{display:block;font-size:24px;margin-top:4px}.settingsrow{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.settingsrow:last-child{border:0}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:10px 13px}.brand{padding:2px 7px 10px}.brandmark{font-size:25px}.brandname{font-size:19px}.brand small{display:none}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.sidefoot{display:none}.main{padding:19px 13px 28px}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.top{display:block}.pill{display:inline-block;margin-top:10px}.title{font-size:24px}.searchrow{flex-direction:column}.searchrow .btn{width:100%}.meta{grid-template-columns:1fr}.cause{grid-template-columns:52px minmax(0,1fr)}.duration{grid-column:2}.stats{grid-template-columns:1fr}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">A</div><div><div class="brandname">AJet</div><small>AI ASSISTANT</small></div></div>
+ <nav class="nav" aria-label="Ana menü">
+  <button class="active" data-page="assistant"><span class="ico">✦</span>AI Asistan</button>
+  <button data-page="history"><span class="ico">◷</span>Sorgu Geçmişi</button>
+  <button data-page="rules"><span class="ico">▤</span>Mevzuat</button>
+  <button data-page="reports"><span class="ico">▥</span>Raporlar</button>
+  <button data-page="settings"><span class="ico">⚙</span>Ayarlar</button>
+ </nav>
+ <div class="sidefoot"><b>Sunum prototipi</b>Örnek verilerle çalışır. Şirket sistemlerine bağlantı bulunmaz.</div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">Customer Experience · Internal Tool</div><h1 class="title">AJet AI Assistant</h1><div class="subtitle">Uçuş verilerini analiz edin, tazminat uygunluğunu değerlendirin.</div></div><div class="pill">● DEMO MODU · ÖRNEK VERİ</div></header>
+ <section id="page-assistant" class="page active">
+  <div class="card searchcard">
+   <label class="label" for="query">Uçuş sorgulama</label>
+   <div class="searchrow"><input id="query" value="10 Ağustos 2026 VF65" placeholder="Örn. 13 Kasım 2026 VF25" autocomplete="off"><button id="search" class="btn primary">⌕ Sorgula</button></div>
+   <div class="samples"><button class="btn sample" data-query="13 Kasım 2026 VF25">13 Kasım · VF25</button><button class="btn sample" data-query="10 Ağustos 2026 VF65">10 Ağustos · VF65</button><button class="btn sample" data-query="12 Eylül 2026 VF100">12 Eylül · VF100</button></div>
+   <div id="error" class="error" role="alert"></div>
+  </div>
+  <div class="grid">
+   <section class="card section"><div class="sectionhead"><div><h2>İç kullanım / Operasyonel analiz</h2><p>IRROPS ve ATOM kayıtlarının örnek analizi</p></div><span class="badge">İÇ KULLANIM</span></div><div class="sectionbody"><div id="flight-title" class="flightline"></div><div id="causes"></div><div class="total"><span>Toplam varış gecikmesi</span><span id="total"></span></div></div></section>
+   <section class="card section"><div class="sectionhead"><div><h2>Yolcuya sunulacak sonuç</h2><p>Operasyonel kodlardan arındırılmış kurumsal çıktı</p></div><span class="badge">YOLCU DİLİ</span></div><div class="sectionbody"><div id="outcome" class="outcome"><h3 id="verdict"></h3><p id="reason"></p></div><div class="hint">Yolcuya sunulan metinde ATOM kodları ve iç operasyon açıklamaları yer almaz.</div><button id="show-answer" class="btn">Yolcu yanıtını görüntüle</button><div id="answer" class="answer hidden"></div><div class="meta"><div><span>Veri kaynakları</span><b>IRROPS + ATOM</b></div><div><span>Mevzuat kontrolü</span><b id="lawstatus">Demo kontrolü</b></div><div><span>Karar durumu</span><b id="decision">Örnek değerlendirme</b></div></div></div></section>
+  </div>
+  <div class="card bottom"><div><b>İnceleme durumu</b><div class="muted" style="font-size:11px">Kararsız veya eksik kayıtları manuel incelemeye yönlendirin.</div></div><button id="manual" class="btn">↗ Manuel incelemeye gönder</button><span id="manual-status" class="muted" style="font-size:11px" aria-live="polite"></span></div>
+  <div class="disclaimer">Bu uygulama yönetim sunumu için hazırlanmış bir prototiptir. Tüm kayıtlar temsilidir. Gerçek IRROPS, ATOM veya mevzuat sistemlerine bağlı değildir. Üretilen değerlendirmeler hukuki karar niteliği taşımaz. Gerçek kullanım öncesinde mevzuat kuralları hukuk ve yolcu hakları ekiplerince doğrulanmalıdır.</div>
+ </section>
+ <section id="page-history" class="page"><div class="card history"><h2>Sorgu Geçmişi</h2><p class="muted">Bu oturumda yapılan uçuş sorguları.</p><div id="history-list" class="tablewrap"><div class="empty">Henüz sorgu yapılmadı.</div></div></div></section>
+ <section id="page-rules" class="page"><div class="card history"><h2>Mevzuat kontrol alanı</h2><p class="muted">Prototipte karar motoru örnek senaryolarla temsil edilir. Gerçek kullanımda hukuk ve yolcu hakları ekiplerinin onayladığı güncel mevzuat metinleri bağlanmalıdır.</p><div class="settingsrow"><div><b>SHY-YOLCU</b><div class="muted">Türkiye çıkışlı ve ilgili kapsam dahilindeki uçuşlar</div></div><span class="badge">Demo kaydı</span></div><div class="settingsrow"><div><b>EC 261/2004</b><div class="muted">Kapsama giren AB bağlantılı uçuşlar</div></div><span class="badge">Demo kaydı</span></div><div class="settingsrow"><div><b>GACA Passenger Rights</b><div class="muted">Uygulanabilir Suudi Arabistan operasyonları</div></div><span class="badge">Demo kaydı</span></div></div></section>
+ <section id="page-reports" class="page"><div class="stats"><div class="card stat"><span>Bu oturumda sorgu</span><b id="stat-count">0</b></div><div class="card stat"><span>Tazminat var</span><b id="stat-yes">0</b></div><div class="card stat"><span>Manuel inceleme</span><b id="stat-manual">0</b></div></div><div class="card history"><h2>Demo raporu</h2><p class="muted">Sorgu sonuçları tarayıcı oturumu boyunca tutulur. Sayfa kapatıldığında sıfırlanır.</p></div></section>
+ <section id="page-settings" class="page"><div class="card history"><h2>Uygulama ayarları</h2><div class="settingsrow"><div><b>Veri bağlantısı</b><div class="muted">IRROPS / ATOM</div></div><span class="badge">Bağlı değil · Demo</span></div><div class="settingsrow"><div><b>Analiz motoru</b><div class="muted">Örnek senaryo motoru</div></div><span class="badge">Aktif</span></div><div class="settingsrow"><div><b>Veri saklama</b><div class="muted">Oturum içi geçici kayıt</div></div><span class="badge">Yerel</span></div></div></section>
+</main>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const records=[
+ {keys:["vf65","10 ağustos","10 agustos"],title:"10 Ağustos 2026 · VF65",total:"3 saat 15 dakika",causes:[["41A","Teknik gecikme","2 saat"],["81Z","Mücbir sebep","1 saat 15 dakika"]],status:"no",verdict:"Tazminat hakkı bulunmuyor",reason:"Demo senaryosunda şirket kaynaklı gecikme süresi 3 saatin altında varsayılmıştır. Gerçek değerlendirmede uçuş kapsamı, varış gecikmesi ve uygulanacak mevzuat birlikte incelenmelidir.",answer:"Uçuşunuza ilişkin değerlendirmede, mevcut bilgiler ve ilgili mevzuat kapsamında tazminat hakkı oluşmadığı belirlenmiştir."},
+ {keys:["vf25","13 kasım","13 kasim"],title:"13 Kasım 2026 · VF25",total:"İptal",causes:[["WX","Hava durumu kaynaklı iptal","İptal"]],status:"no",verdict:"Tazminat hakkı bulunmuyor",reason:"Demo IRROPS kaydında uçuş hava durumu kaynaklı iptal olarak sınıflandırılmıştır. Bu örnekte olağanüstü koşul kabulü yapılmıştır. Gerçek kararda nedensellik ve alınan makul önlemler ayrıca değerlendirilmelidir.",answer:"Uçuşunuzun iptaline ilişkin incelemede, ilgili mevzuat kapsamında tazminat hakkı oluşmadığı değerlendirilmiştir."},
+ {keys:["vf100","12 eylül","12 eylul"],title:"12 Eylül 2026 · VF100",total:"4 saat 20 dakika",causes:[["41A","Teknik gecikme","4 saat 20 dakika"]],status:"yes",verdict:"Tazminat hakkı bulunuyor",reason:"Demo senaryosunda şirket kaynaklı gecikme bulunduğu ve ilgili mevzuat koşullarının sağlandığı varsayılmıştır. Bu sonuç gerçek uçuşlar için emsal veya hukuki karar değildir.",answer:"Uçuşunuza ilişkin değerlendirmede, ilgili mevzuat kapsamında tazminat hakkınız bulunduğu belirlenmiştir. Başvuru süreci için müşteri hizmetlerimizle iletişime geçebilirsiniz."}
+];
+let current=records[0],history=[],manualCount=0;
+function paint(d,add=true){
+ current=d;$("flight-title").textContent=d.title;$("total").textContent=d.total;
+ $("causes").innerHTML=d.causes.length?d.causes.map(c=>'<div class="cause"><div class="code">'+c[0]+'</div><div><strong>'+c[1]+'</strong><small>Operasyonel kayıt açıklaması</small></div><div class="duration">'+c[2]+'</div></div>').join(""):'<div class="empty">Eşleşen örnek operasyon kaydı bulunamadı.</div>';
+ $("outcome").className="outcome "+d.status;$("verdict").textContent=(d.status==="review"?"! ":"✓ ")+d.verdict;$("reason").textContent=d.reason;$("answer").textContent=d.answer;$("answer").classList.add("hidden");
+ $("manual-status").textContent="";$("lawstatus").textContent=d.status==="review"?"Eksik veri":"Demo kontrolü";$("decision").textContent=d.status==="review"?"Manuel inceleme":"Örnek değerlendirme";$("error").textContent="";
+ if(add){history.unshift({title:d.title,status:d.verdict});updateHistory();updateReports()}
+}
+function updateHistory(){$("history-list").innerHTML=history.length?'<table class="table"><thead><tr><th>Uçuş</th><th>Değerlendirme</th></tr></thead><tbody>'+history.map(h=>"<tr><td>"+h.title+"</td><td>"+h.status+"</td></tr>").join("")+"</tbody></table>":'<div class="empty">Henüz sorgu yapılmadı.</div>'}
+function updateReports(){$("stat-count").textContent=history.length;$("stat-yes").textContent=history.filter(h=>h.status==="Tazminat hakkı bulunuyor").length;$("stat-manual").textContent=manualCount}
+function search(){
+ const q=$("query").value.toLocaleLowerCase("tr-TR").trim();if(!q){$("error").textContent="Uçuş tarihi ve numarası girin.";return}
+ const d=records.find(r=>r.keys.some(k=>q.includes(k)));
+ if(!d){paint({title:$("query").value.trim(),total:"Belirlenemedi",causes:[],status:"review",verdict:"Manuel inceleme gerekli",reason:"Bu uçuş için demo kaydı bulunamadı. Gerçek sistem bağlantısı olmadan otomatik tazminat kararı üretilmez.",answer:"Uçuşunuza ilişkin inceleme devam etmektedir. Değerlendirme tamamlandığında bilgilendirme yapılacaktır."});$("error").textContent="Eşleşen demo kaydı bulunamadı. Otomatik karar üretilmedi.";return}
+ paint(d)
+}
+$("search").addEventListener("click",search);
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+document.querySelectorAll(".sample").forEach(b=>b.addEventListener("click",()=>{$("query").value=b.dataset.query;search()}));
+$("show-answer").addEventListener("click",()=>$("answer").classList.toggle("hidden"));
+$("manual").addEventListener("click",()=>{manualCount++;updateReports();$("manual-status").textContent="Demo: Manuel inceleme kuyruğuna eklendi."});
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+b.dataset.page).classList.add("active");
+}));
+paint(records[0],false);
+})();
+</script>
+</body>
+</html>
